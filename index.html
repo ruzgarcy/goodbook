@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoodBook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <div id="app">
+        <!-- Başlangıç Ekranı -->
+        <section id="start-screen" class="screen active">
+            <div class="intro-content">
+                <h1 class="main-title">GoodBook</h1>
+                <p class="subtitle">Hayal gücünü serbest bırak ve sonsuzluğa bir not düş.</p>
+                <div class="button-group">
+                    <button id="btn-create" class="btn-primary">
+                        <span class="icon">✎</span> Yeni Kitap Oluştur
+                    </button>
+                    <button id="btn-library" class="btn-secondary">
+                        <span class="icon">📚</span> Kütüphanem
+                    </button>
+                    <button id="btn-okb" class="btn-special">
+                        <span class="icon">🌐</span> OKB (Online)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Yazma Ekranı (Kitap Görünümü) -->
+        <section id="write-screen" class="screen hidden">
+            <div class="toolbar">
+                <button id="btn-back-write" class="btn-text">← Geri Dön</button>
+                <button id="btn-save" class="btn-save">Kaydet ✓</button>
+            </div>
+
+            <div class="book-perspective">
+                <!-- Sol Sayfa Çevirme Butonu -->
+                <button id="btn-prev-page" class="nav-btn prev-btn" title="Önceki Sayfa">
+                    &lt;
+                </button>
+
+                <div class="book">
+                    <div class="page left-page">
+                        <div class="page-content">
+                            <!-- 1. Sayfa Modu: Kapak -->
+                            <div id="left-title-area">
+                                <input type="text" id="book-title" placeholder="Kitap Başlığı..." autocomplete="off">
+                                <div class="decoration-line"></div>
+                                <input type="text" id="book-author" placeholder="Yazar Adı" autocomplete="off"
+                                    class="author-input">
+                            </div>
+
+                            <!-- Diğer Sayfalar Modu: Önceki Sayfa -->
+                            <div id="left-text-area" class="ghost-content hidden"></div>
+                        </div>
+                    </div>
+                    <div class="page right-page">
+                        <div class="page-content">
+                            <div class="page-tools">
+                                <button id="btn-delete-page" class="btn-icon-small" title="Bu Sayfayı Sil">🗑</button>
+                            </div>
+                            <textarea id="book-content" placeholder="Hikayeni buraya yazmaya başla..."></textarea>
+                            <div class="page-number" id="page-number">1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Sayfa Çevirme Butonu -->
+                <button id="btn-next-page" class="nav-btn next-btn" title="Sonraki Sayfa">
+                    &gt;
+                </button>
+            </div>
+        </section>
+
+        <!-- Kütüphane Ekranı -->
+        <section id="library-screen" class="screen hidden">
+            <div class="library-header">
+                <button id="btn-back-library" class="btn-text">← Ana Menü</button>
+                <h2>Kütüphanem</h2>
+            </div>
+            <div class="bookshelf" id="bookshelf">
+                <!-- Kitaplar buraya JavaScript ile eklenecek -->
+                <div class="empty-message">Henüz hiç kitap yazmadın.</div>
+            </div>
+        </section>
+
+        <!-- OKB (Online Kitaplar Bölümü) Ekranı -->
+        <section id="okb-screen" class="screen hidden">
+            <div class="library-header">
+                <button id="btn-back-okb" class="btn-text">← Ana Menü</button>
+                <h2>Ortak Kitaplar Bölümü (OKB)</h2>
+            </div>
+            <div class="okb-info-bar">
+                <p>Dünyanın her yerinden yazarların paylaştığı ortak kütüphane.</p>
+            </div>
+            <div class="bookshelf" id="okb-bookshelf">
+                <!-- Online kitaplar buraya gelecek -->
+                <div class="loading-spinner">Kitaplar yükleniyor...</div>
+            </div>
+        </section>
+
+        <!-- Custom Modal (Uyarı Penceresi) -->
+        <div id="custom-modal" class="modal hidden">
+            <div class="modal-content">
+                <p id="modal-message">Mesaj buraya gelecek...</p>
+                <div class="modal-buttons">
+                    <button id="btn-modal-cancel" class="btn-modal btn-cancel">Vazgeç</button>
+                    <button id="btn-modal-confirm" class="btn-modal btn-confirm">Tamam</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

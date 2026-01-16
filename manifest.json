@@ -1,0 +1,16 @@
+{
+    "name": "GoodBook",
+    "short_name": "GoodBook",
+    "start_url": "index.html",
+    "display": "standalone",
+    "background_color": "#2c241b",
+    "theme_color": "#d4af37",
+    "description": "Hayal gücünü serbest bırak ve sonsuzluğa bir not düş.",
+    "icons": [
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/3389/3389081.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
